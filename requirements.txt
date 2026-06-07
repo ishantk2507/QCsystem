@@ -1,0 +1,10 @@
+psycopg2-binary
+yfinance
+pandas
+numpy
+python-dotenv
+arch
+statsmodels
+stable-baselines3 
+mlflow 
+quantstats

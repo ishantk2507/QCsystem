@@ -1,0 +1,23 @@
+version: '3.8'
+
+services:
+  db:
+    image: pgvector/pgvector:pg16          # includes pgvector extension
+    container_name: qcs-postgres
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-qcs}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-qcs_pass}
+      POSTGRES_DB: ${POSTGRES_DB:-qcs_db}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./data_pipeline/schema.sql:/docker-entrypoint-initdb.d/1-schema.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-qcs} -d ${POSTGRES_DB:-qcs_db}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  pgdata:
